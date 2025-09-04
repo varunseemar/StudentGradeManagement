@@ -1,0 +1,70 @@
+.message {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid;
+  animation: slideIn 0.3s ease-out;
+}
+
+.success {
+  background-color: hsl(var(--success-light));
+  border-color: hsl(var(--success));
+  color: hsl(var(--success-foreground));
+}
+
+.error {
+  background-color: hsl(var(--error-light));
+  border-color: hsl(var(--error));
+  color: hsl(var(--error-foreground));
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.iconText {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.text {
+  font-weight: 500;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: var(--radius);
+  transition: background-color var(--transition-fast);
+}
+
+.closeButton:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.closeIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

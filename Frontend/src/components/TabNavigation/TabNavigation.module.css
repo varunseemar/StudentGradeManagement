@@ -1,0 +1,59 @@
+.tabNavigation {
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.tabList {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  position: relative;
+}
+
+.tab:hover {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--muted) / 0.5);
+}
+
+.tab.active {
+  color: hsl(var(--primary));
+  border-bottom-color: hsl(var(--primary));
+  background-color: hsl(var(--primary) / 0.05);
+}
+
+.tabIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.tabLabel {
+  font-weight: inherit;
+}
+
+@media (max-width: 768px) {
+  .tab {
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+  }
+
+  .tabIcon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
