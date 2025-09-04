@@ -1,159 +1,91 @@
-# 🎓 Student Grade Management System
+# 📘 Grade Management System
 
-A full-stack **MERN application** for managing student grades.  
-It allows uploading student data via **Excel/CSV**, storing them in MongoDB, updating/deleting students, and tracking **upload history**.
+A **MERN Stack** project that allows uploading student data (CSV/Excel), managing student records, and tracking upload history.  
+Built with **React (Vite)** frontend, **Express.js** backend, and **MongoDB** database.
 
 ---
 
 ## 🚀 Features
 
-- 📤 **Upload Excel/CSV Files**  
-  - Parse files with `xlsx`  
-  - Store student records in MongoDB  
-  - Track upload history (file name, number of students, upload date)
-
-- 👨‍🎓 **Student Management**  
-  - View all students  
-  - Edit student details (marks, name)  
-  - Delete student records  
-  - Auto-calculated percentage field
-
-- 📜 **Upload History**  
-  - View previously uploaded files  
-  - Shows students count + upload date
-
-- 💻 **Frontend**  
-  - Built with **React + Tailwind CSS**  
-  - Tab-based navigation (Upload | Students | History)  
-  - Modal for editing student details  
-  - Message/alert system for success & errors
-
-- ⚡ **Backend**  
-  - RESTful API with **Express.js + MongoDB**  
-  - File uploads handled with `multer`  
-  - Data parsing with `xlsx`  
-  - Mongoose for schema & validation  
-  - Consistent JSON API responses
-
----
-
-## 🛠️ Tech Stack
-
-**Frontend**
-- React.js
-- Tailwind CSS
-- Axios
-- Lucide Icons
-
-**Backend**
-- Node.js
-- Express.js
-- Multer (file upload)
-- XLSX (Excel/CSV parsing)
-- MongoDB + Mongoose
+- Upload CSV/Excel files containing student data.
+- Store uploaded files in MongoDB with metadata (filename, size, type, etc.).
+- Parse student data and save into the database.
+- Manage students (View, Edit, Delete).
+- Track upload history of files.
+- Responsive UI with modern design.
 
 ---
 
 ## 📂 Project Structure
 
 ```
-StudentGradeManagement/
-│── Backend/
-│   ├── routes/
-│   │   ├── student.routes.js
-│   │   └── upload.routes.js
-│   ├── schemas/
-│   │   ├── student.schema.js
-│   │   └── uploadHistory.schema.js
-│   ├── middlewares/
-│   │   └── uploadMiddleware.js
-│   └── server.js
-│
-│── Frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── Header/
-│   │   │   ├── UploadTab/
-│   │   │   ├── StudentsTab/
-│   │   │   ├── HistoryTab/
-│   │   │   ├── EditStudentModal/
-│   │   │   └── MessageDisplay/
-│   │   ├── services/
-│   │   │   ├── studentService.js
-│   │   │   └── uploadService.js
-│   │   └── pages/
-│   │       └── Index.jsx
+Grade-Management-System/
+│── backend/          # Express + MongoDB backend
+│── frontend/         # React + Vite frontend
+│── README.md         # Project documentation
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+## 🔧 Setup Environment Variables
 
-### 1️⃣ Clone the Repository
+### Backend (`.env`)
+
+Create a `.env` file inside the **backend** folder and add:
+
+```env
+PORT=3000
+MONGOOSE_URL=your_mongodb_connection_string
+```
+
+⚠️ **Note:** Replace `your_mongodb_connection_string` with your actual MongoDB Atlas connection string.
+
+---
+
+## 🛠 Installation & Setup
+
+### 1️⃣ Clone the repository
+
 ```bash
-git clone https://github.com/your-username/StudentGradeManagement.git
-cd StudentGradeManagement
+git clone https://github.com/yourusername/grade-management-system.git
+cd grade-management-system
 ```
 
 ### 2️⃣ Backend Setup
+
 ```bash
-cd Backend
+cd backend
 npm install
-```
-
-Create a `.env` file:
-```env
-MONGO_URI=mongodb://localhost:27017/GradeManagement
-PORT=5000
-```
-
-Run the backend:
-```bash
 npm start
 ```
 
 ### 3️⃣ Frontend Setup
+
 ```bash
-cd Frontend
+cd frontend
 npm install
-npm start
+npm run dev
 ```
 
 ---
 
-## 🌐 API Endpoints
+## 📌 Usage
 
-### Students
-- `GET /students` → Fetch all students  
-- `PUT /students/:id` → Update a student  
-- `DELETE /students/:id` → Delete a student  
-
-### Upload
-- `POST /upload` → Upload Excel/CSV file  
-- `GET /upload` → Fetch upload history  
-- `GET /upload/:id` → Get single upload details  
-- `DELETE /upload/:id` → Delete an upload record  
+- Visit `http://localhost:5173` for frontend (Vite default port).
+- Backend runs on `http://localhost:3000`.
+- Upload a CSV/Excel file → Students will be stored in DB → Upload history is saved.
 
 ---
 
-## 📸 Screenshots (Optional)
+## 🛠 Tech Stack
 
-- **Upload Tab** → Upload Excel/CSV  
-- **Students Tab** → List, edit, delete students  
-- **History Tab** → View past uploads  
-
----
-
-## ✅ Future Improvements
-- Authentication (Admin login)  
-- Pagination & search for students  
-- Graphs/Charts for student performance  
-- File preview before uploading  
+- **Frontend:** React (Vite), TailwindCSS
+- **Backend:** Node.js, Express.js, Multer
+- **Database:** MongoDB (Mongoose)
+- **Other:** Axios, XLSX for parsing files
 
 ---
 
-## 👨‍💻 Author
-**Varun Seemar**  
-- 💼 MERN Stack Developer  
-- 📧 varun.seemar@example.com  
-- 🌐 [LinkedIn](https://linkedin.com/in/varunseemar)
+## 📄 License
+
+This project is licensed under the MIT License.
